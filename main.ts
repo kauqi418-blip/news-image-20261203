@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 const MAX_IMAGE_BYTES = 1048576;
 const MAX_IMAGE_WIDTH = 1024;
 const MAX_IMAGE_HEIGHT = 1024;
+const ENTRY_FILENAME = 'entry.png';
 
 function readHeader(filePath: string): { size: number; head: Buffer } {
   const fd = openSync(filePath, 'r');
@@ -75,19 +76,26 @@ function hasValidFooter(filePath: string, size: number, format: 'png' | 'jpeg'):
 
 function main(): void {
   const rootDir = dirname(fileURLToPath(import.meta.url));
-  const sourceImage = join(rootDir, 'entry.png');
+  const sourceImage = join(rootDir, ENTRY_FILENAME);
   const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
   mkdirSync(outputDir, { recursive: true });
-  const targetImage = join(outputDir, 'entry.png');
+  const targetImage = join(outputDir, ENTRY_FILENAME);
 
   copyFileSync(sourceImage, targetImage);
 
   const { size, head } = readHeader(sourceImage);
   const info = inspectDimensions(head);
-  if (size > MAX_IMAGE_BYTES) {
+  if (size <= 0 || size > MAX_IMAGE_BYTES) {
     console.error(`Gate warning: entry.png size ${size} exceeds ${MAX_IMAGE_BYTES} bytes`);
   }
-  if (!info || info.width > MAX_IMAGE_WIDTH || info.height > MAX_IMAGE_HEIGHT || !hasValidFooter(sourceImage, size, info.format)) {
+  if (
+    !info ||
+    info.width <= 0 ||
+    info.height <= 0 ||
+    info.width > MAX_IMAGE_WIDTH ||
+    info.height > MAX_IMAGE_HEIGHT ||
+    !hasValidFooter(sourceImage, size, info.format)
+  ) {
     console.error(`Gate warning: invalid image metadata or truncated stream for ${sourceImage}`);
   }
 }

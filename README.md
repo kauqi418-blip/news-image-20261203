@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/news-image-20261203/kauqi418-blip/news-image-20261203/rank.svg)](https://make.fun/bounty/news-image-20261203/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261203)
 [![reward](https://make.fun/badge/news-image-20261203/kauqi418-blip/news-image-20261203/reward.svg)](https://make.fun/bounty/news-image-20261203?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261203)
 
-Illustrated global broadsheet digest for Thursday, 3 December 2026 covering 37 verified stories across 9 regions and beats with custom editorial SVG scenes, numbered world map, and 300px-legible KPI ribbon.
+Illustrated hub-and-spoke world news poster for Thursday, 3 December 2026 featuring a central 3D Earth globe surrounded by 6 top global headlines with high-contrast 300px-legible typography.
 
 ## Run it
 
